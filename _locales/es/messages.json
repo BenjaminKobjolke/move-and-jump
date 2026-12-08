@@ -118,5 +118,10 @@
     "placeholders": { "value": { "content": "$1", "example": "+10" } }
   },
   "commandPaneHint": { "message": "Escriba un porcentaje, +N o -N", "description": "Fila del popup ante un argumento /pane no válido" },
-  "commandPaneUnavailable": { "message": "El ancho solo se puede cambiar cuando la lista y el mensaje están uno al lado del otro", "description": "Resultado del popup cuando no se puede cambiar el ancho en este diseño" }
+  "commandPaneUnavailable": { "message": "El ancho solo se puede cambiar cuando la lista y el mensaje están uno al lado del otro", "description": "Resultado del popup cuando no se puede cambiar el ancho en este diseño" },
+  "commandRunning": {
+    "message": "Ejecutando /$COMMAND$…",
+    "description": "Popup result line shown while a slow slash command (/save-attachments, /delete-empty-todos, …) is running",
+    "placeholders": { "command": { "content": "$1", "example": "save-attachments" } }
+  }
 }

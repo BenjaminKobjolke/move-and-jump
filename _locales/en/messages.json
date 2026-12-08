@@ -312,6 +312,11 @@
   },
   "commandPaneHint": { "message": "Type a percent, +N or -N", "description": "Popup slash-command row: invalid /pane argument" },
   "commandPaneUnavailable": { "message": "Pane width works only when the message list and the message are side by side", "description": "Popup result when pane width cannot be changed in the current layout" },
+  "commandRunning": {
+    "message": "Running /$COMMAND$…",
+    "description": "Popup result line shown while a slow slash command (/save-attachments, /delete-empty-todos, …) is running",
+    "placeholders": { "command": { "content": "$1", "example": "save-attachments" } }
+  },
   "onState": {
     "message": "ON",
     "description": "Toggle state shown in slash-command rows"

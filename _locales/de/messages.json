@@ -162,5 +162,10 @@
     "placeholders": { "value": { "content": "$1", "example": "+10" } }
   },
   "commandPaneHint": { "message": "Prozent, +N oder -N eingeben", "description": "Popup-Zeile bei ungültigem /pane-Argument" },
-  "commandPaneUnavailable": { "message": "Die Breite lässt sich nur ändern, wenn Nachrichtenliste und Nachricht nebeneinander stehen", "description": "Popup-Ergebnis, wenn die Breite im aktuellen Layout nicht geändert werden kann" }
+  "commandPaneUnavailable": { "message": "Die Breite lässt sich nur ändern, wenn Nachrichtenliste und Nachricht nebeneinander stehen", "description": "Popup-Ergebnis, wenn die Breite im aktuellen Layout nicht geändert werden kann" },
+  "commandRunning": {
+    "message": "/$COMMAND$ wird ausgeführt…",
+    "description": "Popup result line shown while a slow slash command (/save-attachments, /delete-empty-todos, …) is running",
+    "placeholders": { "command": { "content": "$1", "example": "save-attachments" } }
+  }
 }

@@ -118,5 +118,10 @@
     "placeholders": { "value": { "content": "$1", "example": "+10" } }
   },
   "commandPaneHint": { "message": "输入百分比、+N 或 -N", "description": "弹出窗口行：/pane 参数无效" },
-  "commandPaneUnavailable": { "message": "仅当邮件列表与邮件并排显示时才能调整宽度", "description": "当前布局无法调整宽度时的弹出窗口结果" }
+  "commandPaneUnavailable": { "message": "仅当邮件列表与邮件并排显示时才能调整宽度", "description": "当前布局无法调整宽度时的弹出窗口结果" },
+  "commandRunning": {
+    "message": "正在运行 /$COMMAND$…",
+    "description": "Popup result line shown while a slow slash command (/save-attachments, /delete-empty-todos, …) is running",
+    "placeholders": { "command": { "content": "$1", "example": "save-attachments" } }
+  }
 }

@@ -118,5 +118,10 @@
     "placeholders": { "value": { "content": "$1", "example": "+10" } }
   },
   "commandPaneHint": { "message": "Saisir un pourcentage, +N ou -N", "description": "Ligne du popup pour un argument /pane invalide" },
-  "commandPaneUnavailable": { "message": "La largeur ne peut être modifiée que lorsque la liste des messages et le message sont côte à côte", "description": "Résultat du popup lorsque la largeur ne peut pas être modifiée dans cette disposition" }
+  "commandPaneUnavailable": { "message": "La largeur ne peut être modifiée que lorsque la liste des messages et le message sont côte à côte", "description": "Résultat du popup lorsque la largeur ne peut pas être modifiée dans cette disposition" },
+  "commandRunning": {
+    "message": "Exécution de /$COMMAND$…",
+    "description": "Popup result line shown while a slow slash command (/save-attachments, /delete-empty-todos, …) is running",
+    "placeholders": { "command": { "content": "$1", "example": "save-attachments" } }
+  }
 }

@@ -12,22 +12,14 @@ import { applyScope } from "./load.js";
 import { highlight } from "./rows.js";
 import { applyZoom, hide, updatePlacement } from "./window.js";
 
-/**
- * Handle selection of the active/clicked entry. Folders move/jump (and
- * close the window); commands mutate and persist options, then clear the
- * input and re-render, leaving the window open.
- */
+/** Handle the active entry: folders close after selection; commands stay open. */
 export async function activate(entry) {
   if (!entry) return;
   if (entry.type === "column") {
-    // Thunderbird persists column visibility itself, so nothing to store here.
-    // The input is left as typed so the list stays on the same filter and the
-    // next column is one Enter away.
+    // Keep the filter and highlight on the toggled column for quick navigation.
     const keepIndex = state.activeIndex;
     state.columnState = await messenger.columns.toggle(state.tabId ?? -1, entry.id).catch(() => state.columnState);
     render(input.value);
-    // render() resets the highlight; keep it on the row just toggled so the
-    // state flip is visible where the eye already is.
     state.activeIndex = Math.min(keepIndex, Math.max(state.visible.length - 1, 0));
     highlight();
     updatePlacement();
@@ -75,8 +67,7 @@ export async function activate(entry) {
     return;
   }
   if (entry.type === "account") {
-    // Same path as picking the folder out of the list by hand, so the
-    // recents/weights bookkeeping and the error row come along unchanged.
+    // Reuse folder selection so recents, weights, and errors stay consistent.
     // ponytail: a unified folder id gets recorded in recentFolders too, where
     // applyScope()'s lookup drops it — it costs one recents slot and renders
     // nothing. Plumb a skip-recording flag through background.js if that ever
@@ -92,8 +83,7 @@ export async function activate(entry) {
   }
   if (entry.type === "command") {
     if (entry.enabled === false) return;
-    // navigate-top rides the same background round-trip as the message
-    // actions (see MESSAGE_ACTIONS in background.js).
+    // navigate-top uses the message-action background round-trip too.
     if (entry.command.messageAction || entry.command.name === "navigate-top") {
       runMessageAction(entry.command.name);
       return;
@@ -167,7 +157,13 @@ export async function activate(entry) {
         showInput("/from ");
         return;
       case "delete-empty-todos": {
-        const result = await deleteEmptyTodoFolders(messenger.runtime);
+        showRunning("delete-empty-todos");
+        let result;
+        try {
+          result = await deleteEmptyTodoFolders(messenger.runtime);
+        } finally {
+          endRunning();
+        }
         input.value = "";
         render("");
         commandResult.textContent = messenger.i18n.getMessage(
@@ -231,6 +227,19 @@ export async function activate(entry) {
   select(state.mode, entry.folder);
 }
 
+/** Show which slow slash command is running and prevent another activation. */
+function showRunning(name) {
+  commandResult.textContent = messenger.i18n.getMessage("commandRunning", [name]);
+  commandResult.hidden = false;
+  input.disabled = true;
+}
+
+/** Restore the popup input after a command leaves the window open. */
+function endRunning() {
+  input.disabled = false;
+  input.focus();
+}
+
 /** Put "/<name> <value>" in the input with the value selected, ready to overtype. */
 function prefillArg(name, value) {
   input.value = `/${name} ${value}`;
@@ -246,6 +255,7 @@ function prefillArg(name, value) {
 async function runMessageAction(action) {
   error.hidden = true;
   state.hiding = true;
+  showRunning(action);
   try {
     const response = await messenger.runtime.sendMessage({ type: "message-action", action, tabId: state.tabId });
     if (response?.ok === false) throw new Error(response.error);
@@ -253,6 +263,8 @@ async function runMessageAction(action) {
     console.error("Move and Jump: message action failed", actionError);
     state.hiding = false;
     error.hidden = false;
+    endRunning();
+    commandResult.hidden = true;
     return;
   }
   hide();

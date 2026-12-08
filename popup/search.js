@@ -159,6 +159,7 @@ messenger.runtime.onMessage.addListener((message) => {
   input.value = message.prefill ?? "";
   setModeUI();
   init();
+  input.disabled = false;
   input.focus();
   return undefined;
 });
