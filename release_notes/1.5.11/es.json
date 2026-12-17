@@ -1,0 +1,8 @@
+{
+  "version": "1.5.11",
+  "date": "2026-12-17",
+  "title": "Información más clara sobre los comandos lentos",
+  "notes": [
+    "La ventana emergente ahora muestra qué comando sigue ejecutándose mientras se completan acciones más lentas, como guardar archivos adjuntos o eliminar carpetas vacías de tareas pendientes."
+  ]
+}

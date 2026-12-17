@@ -1,0 +1,8 @@
+{
+  "version": "1.5.11",
+  "date": "2026-12-17",
+  "title": "Klarere Rückmeldungen bei langsamen Befehlen",
+  "notes": [
+    "Das Popup zeigt jetzt an, welcher Befehl noch ausgeführt wird, während langsamere Aktionen wie das Speichern von Anhängen oder das Löschen leerer To-do-Ordner abgeschlossen werden."
+  ]
+}

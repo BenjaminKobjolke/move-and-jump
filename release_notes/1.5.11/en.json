@@ -1,0 +1,8 @@
+{
+  "version": "1.5.11",
+  "date": "2026-12-17",
+  "title": "Clearer feedback for slow commands",
+  "notes": [
+    "The popup now shows which command is still running while slower actions, such as saving attachments or deleting empty ToDo folders, finish."
+  ]
+}

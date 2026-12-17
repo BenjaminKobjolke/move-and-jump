@@ -1,0 +1,8 @@
+{
+  "version": "1.5.11",
+  "date": "2026-12-17",
+  "title": "Un retour plus clair pour les commandes lentes",
+  "notes": [
+    "La fenêtre contextuelle indique désormais quelle commande est encore en cours pendant que les actions plus lentes, comme l’enregistrement de pièces jointes ou la suppression de dossiers ToDo vides, se terminent."
+  ]
+}
